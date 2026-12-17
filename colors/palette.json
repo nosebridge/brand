@@ -1,0 +1,12 @@
+{
+  "mark": {
+    "onLight": "#303030",
+    "onDark": "#D4D4D4",
+    "black": "#000000",
+    "white": "#FFFFFF"
+  },
+  "background": {
+    "light": "#FFFFFF",
+    "dark": "#0D1117"
+  }
+}

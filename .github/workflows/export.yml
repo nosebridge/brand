@@ -1,0 +1,94 @@
+# Regenerates logos, favicons and color tokens when a master changes.
+#
+# - Pull requests: checks that the masters can be exported and uploads the result as a
+#   workflow artifact, so reviewers can download and look at the PNGs before merging.
+# - Pushes to main (and manual runs): exports and commits the generated files back to the
+#   branch. Commits made with GITHUB_TOKEN don't start new workflow runs, so this can't loop.
+
+name: Export assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "source/**"
+      - "colors/palette.json"
+      - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/export.yml"
+  pull_request:
+    paths:
+      - "source/**"
+      - "colors/palette.json"
+      - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/export.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: export-${{ github.ref }}
+  # Let a running export finish: a cancelled run could leave main without its generated files.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run export
+
+      - name: List changed files
+        id: changes
+        run: |
+          git add -A
+          {
+            echo "### Generated files"
+            echo
+            if git diff --cached --quiet; then
+              echo "Nothing changed."
+            else
+              echo '```'
+              git diff --cached --stat
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload preview
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: brand-preview
+          path: |
+            logo/
+            favicon/
+            social/
+            colors/tokens.css
+          retention-days: 14
+
+      - name: Commit generated files
+        if: github.event_name != 'pull_request' && steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Regenerate assets from ${GITHUB_SHA::7}"
+          git push
