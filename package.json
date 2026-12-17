@@ -2,6 +2,19 @@
   "name": "@nosebridge/brand",
   "private": true,
   "description": "Nosebridge logos, favicons and colors",
+  "keywords": [
+    "nosebridge",
+    "brand",
+    "logo",
+    "favicon",
+    "svg"
+  ],
+  "homepage": "https://github.com/nosebridge/brand#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nosebridge/brand.git"
+  },
+  "bugs": "https://github.com/nosebridge/brand/issues",
   "license": "MIT",
   "type": "module",
   "engines": {

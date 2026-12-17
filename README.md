@@ -7,8 +7,12 @@
 
 # Nosebridge brand
 
-Logos, favicons and colors for [Nosebridge](https://github.com/nosebridge). This repository is
-the single source of truth: other repositories copy files from here instead of drawing their own.
+Logos, icons, favicons and colors for [Nosebridge](https://nosebridge.dev), an open-source SDK
+for building apps for Meta's AI glasses. This repository is the single source of truth: other
+repositories copy files from here instead of drawing their own.
+
+**[Download the latest brand kit](https://github.com/nosebridge/brand/releases/latest)** (a zip
+of every file), or browse the folders below.
 
 ## What's here
 
@@ -116,14 +120,19 @@ rule and what to ask a designer for.
 2. The **Export assets** workflow checks the masters. It fails and names the file if one breaks
    a rule. Download the `brand-preview` artifact from the run to look at the results.
 3. After the merge, the workflow regenerates everything and commits it to `main`.
-4. When a change is visible (a new shape or color), tag a release, for example `v1.1.0`, and
-   update the copies in other repositories, such as
-   [`nosebridge/.github`](https://github.com/nosebridge/.github/tree/main/profile).
+4. After a visible change, a maintainer publishes a release. [CONTRIBUTING.md](CONTRIBUTING.md#releasing)
+   has the steps, and [CHANGELOG.md](CHANGELOG.md) lists every version.
 
 To export locally instead, run `npm install` and then `npm run export`.
 
 PNGs of the mark and the icons are square. For other artwork, the number in a PNG's name is its
 height in px, for example `wordmark-on-light-64.png`.
+
+## Contributing
+
+Requests for missing variants and reports of broken files are welcome as
+[issues](https://github.com/nosebridge/brand/issues/new/choose). To change the files yourself,
+read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

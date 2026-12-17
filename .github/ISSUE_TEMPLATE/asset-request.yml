@@ -1,0 +1,25 @@
+name: Request an asset
+description: A logo variant, size, color or format that isn't here yet.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [`logo/`](https://github.com/nosebridge/brand/tree/main/logo) and
+        [`favicon/`](https://github.com/nosebridge/brand/tree/main/favicon) first. Many sizes and colors
+        already exist.
+  - type: textarea
+    id: what
+    attributes:
+      label: What do you need?
+      description: The artwork (mark, wordmark, lockup, icon), color, size and format.
+      placeholder: The horizontal lockup in white, as a 2000 px wide PNG.
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where will it be used?
+      description: A website, a slide, an app store, a sticker. This helps us pick the right variant.
+    validations:
+      required: true

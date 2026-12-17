@@ -1,0 +1,25 @@
+name: Report a problem with a file
+description: A logo or icon looks wrong, is blurry, or doesn't work somewhere.
+labels: [bug]
+body:
+  - type: input
+    id: file
+    attributes:
+      label: File
+      description: The path in this repository.
+      placeholder: favicon/favicon.ico
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong?
+      description: What you expected and what you see. Paste a screenshot if you can.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where you saw it
+      description: Browser, app or tool, with its version.
+      placeholder: Safari 19 on macOS, dark mode
