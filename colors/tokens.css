@@ -1,9 +1,11 @@
 /* Generated from colors/palette.json by scripts/export.mjs. Do not edit. */
 :root {
-  --nb-mark-on-light: #303030;
-  --nb-mark-on-dark: #D4D4D4;
+  --nb-mark-on-light: #2F323A;
+  --nb-mark-on-dark: #DEEBFF;
+  --nb-mark-brand: #5386E4;
   --nb-mark-black: #000000;
   --nb-mark-white: #FFFFFF;
   --nb-background-light: #FFFFFF;
-  --nb-background-dark: #0D1117;
+  --nb-background-dark: #2F323A;
+  --nb-background-brand: #5386E4;
 }

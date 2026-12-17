@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="logo/mark/svg/mark-on-dark.svg">
-    <img src="logo/mark/svg/mark-on-light.svg" alt="Nosebridge logo" width="96" height="96">
+    <source media="(prefers-color-scheme: dark)" srcset="logo/lockup/svg/lockup-horizontal-on-dark.svg">
+    <img src="logo/lockup/svg/lockup-horizontal-on-light.svg" alt="Nosebridge" height="56">
   </picture>
 </p>
 
@@ -14,28 +14,49 @@ the single source of truth: other repositories copy files from here instead of d
 
 | Path                                         | What it is                                                                 |
 | -------------------------------------------- | -------------------------------------------------------------------------- |
-| [`source/`](source)                          | Masters (SVG). Every logo and favicon file is generated from them          |
-| [`logo/mark/svg/`](logo/mark/svg)            | The mark as SVG, in each color variant                                     |
-| [`logo/mark/png/`](logo/mark/png)            | The mark as PNG, transparent, at 64, 128, 256, 512 and 1024 px             |
-| [`logo/wordmark/`](logo/wordmark)            | The name "Nosebridge" set as artwork. Not made yet                         |
-| [`logo/lockup/`](logo/lockup)                | The mark and the wordmark together. Not made yet                           |
+| [`source/`](source)                          | Masters (SVG). Every logo, icon and favicon file is generated from them    |
+| [`logo/mark/`](logo/mark)                    | The mark on its own, transparent. PNGs at 64 to 1024 px, square            |
+| [`logo/wordmark/`](logo/wordmark)            | "nosebridge" on its own. PNGs at 32 to 256 px tall                         |
+| [`logo/lockup/`](logo/lockup)                | The mark and the name side by side. PNGs at 64 to 256 px tall              |
+| [`logo/icon/`](logo/icon)                    | The mark on a solid square, for app stores, avatars and profile pictures   |
 | [`favicon/`](favicon)                        | Favicons, app icons and a web manifest, ready to drop into a website       |
-| [`social/`](social)                          | Organization avatar and images for link previews                          |
+| [`social/`](social)                          | Organization avatar and images for link previews                           |
 | [`colors/palette.json`](colors/palette.json) | Brand colors. `colors/tokens.css` is generated from it                     |
 | [`scripts/export.mjs`](scripts/export.mjs)   | Generates the files above. CI runs it on every change to `source/`         |
 | [`DESIGNER-BRIEF.md`](DESIGNER-BRIEF.md)     | What to ask a designer for, and the rules masters must follow              |
 
+Each folder in `logo/` has an `svg/` and a `png/` folder.
+
+## Colors
+
+| Color          | Hex       | Figma variable                                    |
+| -------------- | --------- | ------------------------------------------------- |
+| Neutral        | `#2F323A` | `Colors/Foreground/fg-primary (900)`              |
+| Brand          | `#5386E4` | `Component colors/Utility/Brand/utility-brand-500` |
+| Brand light    | `#DEEBFF` | `Component colors/Utility/Brand/utility-brand-100` |
+| White          | `#FFFFFF` | `Colors/Background/bg-primary`                    |
+
 ## Color variants
 
-Variants are named after the **background they go on**, not the theme they belong to.
+The mark, wordmark and lockup each come in these variants. Most are named after the
+**background they go on**, not the theme they belong to.
 
-| Variant         | Mark color | Use it on                                                               |
-| --------------- | ---------- | ----------------------------------------------------------------------- |
-| `mark-on-light` | `#303030`  | White and light backgrounds. The default                                |
-| `mark-on-dark`  | `#D4D4D4`  | Black and dark backgrounds                                              |
-| `mark-black`    | `#000000`  | One-color printing, or where gray isn't allowed                         |
-| `mark-white`    | `#FFFFFF`  | Photos and strong brand colors, where the gray marks don't stand out    |
-| `mark-adaptive` | both       | SVG only. Switches between the two gray marks with the viewer's theme   |
+| Variant    | Color         | Use it on                                                                 |
+| ---------- | ------------- | ------------------------------------------------------------------------- |
+| `on-light` | Neutral       | White and light backgrounds. The default                                  |
+| `on-dark`  | Brand light   | Neutral and other dark backgrounds                                        |
+| `brand`    | Brand         | White and light backgrounds, where the logo should stand out              |
+| `black`    | `#000000`     | One-color printing, or where gray isn't allowed                           |
+| `white`    | `#FFFFFF`     | The brand blue, photos, and other strong backgrounds                      |
+| `adaptive` | both          | SVG only. Switches between `on-light` and `on-dark` with the viewer's theme |
+
+App icons in [`logo/icon/`](logo/icon) are the mark at 61% of a solid square, as in Figma:
+
+| Icon                    | Mark        | Background | Used for                                            |
+| ----------------------- | ----------- | ---------- | --------------------------------------------------- |
+| `icon-white-on-brand`   | White       | Brand      | The default: favicons' app icons, the social avatar |
+| `icon-brand-on-neutral` | Brand light | Neutral    | Dark surfaces                                       |
+| `icon-white-on-neutral` | White       | Neutral    | Dark surfaces, where the brand color isn't wanted   |
 
 ## Using the files
 
@@ -50,8 +71,9 @@ Copy everything in [`favicon/`](favicon) to the root of the site, then add this 
 <link rel="manifest" href="/site.webmanifest">
 ```
 
-`favicon.svg` follows the browser's light or dark theme. `favicon.ico` is the fallback for
-browsers that don't support SVG favicons.
+The favicons use the mark in the brand color, which stands out on both light and dark tabs.
+`favicon.ico` is the fallback for browsers that don't support SVG favicons. The app icons
+(`apple-touch-icon.png`, `icon-*.png`) are `icon-white-on-brand`.
 
 ### In a README
 
@@ -59,10 +81,12 @@ Use a `<picture>` element so the logo follows GitHub's theme:
 
 ```html
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nosebridge/brand/main/logo/mark/svg/mark-on-dark.svg">
-  <img src="https://raw.githubusercontent.com/nosebridge/brand/main/logo/mark/svg/mark-on-light.svg" alt="Nosebridge logo" width="72" height="72">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nosebridge/brand/main/logo/lockup/svg/lockup-horizontal-on-dark.svg">
+  <img src="https://raw.githubusercontent.com/nosebridge/brand/main/logo/lockup/svg/lockup-horizontal-on-light.svg" alt="Nosebridge" height="40">
 </picture>
 ```
+
+For the mark alone, use `logo/mark/svg/mark-on-dark.svg` and `mark-on-light.svg` the same way.
 
 Linking to `raw.githubusercontent.com` is fine in READMEs. In apps and websites, copy the files
 in instead: GitHub rate-limits those links and doesn't promise they will stay fast.
@@ -81,8 +105,9 @@ Meta's logos or product marks.
 
 ## Changing the artwork
 
-Masters live in [`source/`](source): `mark.svg` (required), plus `wordmark.svg`,
-`lockup-horizontal.svg`, `lockup-stacked.svg` and `mark-small.svg` once they exist. Each one is
+Masters live in [`source/`](source): `mark.svg` (required), `wordmark.svg` and
+`lockup-horizontal.svg`, plus `lockup-stacked.svg` and `mark-small.svg` once they exist. The
+current masters come from the "Logos" section of the Nosebridge UI Kit in Figma. Each one is
 drawn in `#000000` only, with outlined text. [DESIGNER-BRIEF.md](DESIGNER-BRIEF.md) lists every
 rule and what to ask a designer for.
 
@@ -97,8 +122,8 @@ rule and what to ask a designer for.
 
 To export locally instead, run `npm install` and then `npm run export`.
 
-PNGs of the mark are square. For other artwork, the number in a PNG's name is its height in
-px, for example `wordmark-on-light-64.png`.
+PNGs of the mark and the icons are square. For other artwork, the number in a PNG's name is its
+height in px, for example `wordmark-on-light-64.png`.
 
 ## License
 

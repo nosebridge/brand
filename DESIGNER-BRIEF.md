@@ -7,25 +7,34 @@ apps for Meta's AI glasses. Most people will see the logo on GitHub, npm, the we
 You only need to deliver the **masters** (section 1). A script generates every color variant,
 PNG size and favicon from them, so please don't export those by hand.
 
-The mark already exists ([`source/mark.svg`](source/mark.svg)). Refine it if you want to, but
-keep its shape recognizable.
+## Status
+
+The "Logos" section of the Nosebridge UI Kit in Figma provided the mark, the horizontal lockup
+and the colors. Still needed:
+
+- [ ] `lockup-stacked.svg` (section 1)
+- [ ] `mark-small.svg`, if the mark doesn't read well at 16 px (section 1)
+- [ ] Typeface name and license (section 3)
+- [ ] Usage rules (section 4)
+- [ ] Social images (section 5)
+- [ ] Rights confirmation (section 6)
 
 ## 1. Masters (SVG)
 
-| File                       | What it is                                                     | Needed   |
+| File                       | What it is                                                     | Status   |
 | -------------------------- | -------------------------------------------------------------- | -------- |
-| `mark.svg`                 | The symbol on its own. Square artboard                         | Yes      |
-| `wordmark.svg`             | "Nosebridge" set in the brand typeface, text outlined          | Yes      |
-| `lockup-horizontal.svg`    | Mark to the left of the wordmark                               | Yes      |
-| `lockup-stacked.svg`       | Mark above the wordmark                                        | Yes      |
+| `mark.svg`                 | The symbol on its own. Square artboard                         | Done     |
+| `wordmark.svg`             | "nosebridge" in the brand typeface, text outlined              | Done, cut from the lockup |
+| `lockup-horizontal.svg`    | Mark to the left of the wordmark                               | Done     |
+| `lockup-stacked.svg`       | Mark above the wordmark                                        | Needed   |
 | `mark-small.svg`           | Simplified mark that stays clear at 16–32 px, for favicons     | Optional |
 
 ### Rules for every master
 
 The export checks these and rejects a file that breaks them:
 
-- **One color: `#000000`.** Draw everything in pure black. The script recolors it for light
-  backgrounds, dark backgrounds, black and white.
+- **One color: `#000000`.** Draw everything in pure black. The script recolors it in neutral,
+  brand, brand light, black and white.
 - **No gradients, patterns, shadows or embedded bitmaps.**
 - **Outline all text.** No `<text>` elements: the logo must not depend on installed fonts.
 - **Set a `viewBox`.** Trim the artboard to the artwork, keeping the same margins on every
@@ -43,11 +52,9 @@ assumes a single color.
 
 ## 2. Colors
 
-- The hex value of the mark on light backgrounds and on dark backgrounds. Today they are
-  `#303030` and `#D4D4D4`.
-- Background colors for app icons and the social avatar. Today this is white.
-- Any accent colors the website and docs should use. Hex values are enough; we don't plan any
-  print.
+Done: neutral `#2F323A`, brand `#5386E4`, brand light `#DEEBFF` and white, from the Figma
+variables (see the [README](README.md#colors)). Tell us if the website and docs need more
+accent colors.
 
 ## 3. Typeface
 

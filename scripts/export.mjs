@@ -25,9 +25,19 @@ const ARTWORK = [
 const VARIANTS = {
   "on-light": palette.mark.onLight,
   "on-dark": palette.mark.onDark,
+  brand: palette.mark.brand,
   black: palette.mark.black,
   white: palette.mark.white,
 };
+
+// App icons: the mark on a solid square, as in the Figma "Logos" section (a 312 px mark on 512 px).
+const ICON_SCALE = 312 / 512;
+const ICONS = {
+  "white-on-brand": [palette.mark.white, palette.background.brand],
+  "brand-on-neutral": [palette.mark.onDark, palette.background.dark],
+  "white-on-neutral": [palette.mark.white, palette.background.dark],
+};
+const ICON_SIZES = [256, 512, 1024];
 
 // Masters are drawn in a single color, #000000, which the export swaps for each variant.
 const MASTER_COLOR = /#000000\b|#000\b/gi;
@@ -169,26 +179,33 @@ for (const { name, dir, sizes } of ARTWORK) {
   await write(`${dir}/svg/${name}-adaptive.svg`, adaptive(art));
 }
 
-console.log("favicon");
 const mark = masters.mark;
+
+console.log("logo/icon");
+for (const [name, [color, background]] of Object.entries(ICONS)) {
+  const icon = (size) => square(mark, { color, size, scale: ICON_SCALE, background });
+  await write(`logo/icon/svg/icon-${name}.svg`, icon(512));
+  for (const size of ICON_SIZES) {
+    await write(`logo/icon/png/icon-${name}-${size}.png`, await png(icon(size)));
+  }
+}
+
+console.log("favicon");
 // A simplified mark, if the designer made one, reads better at 16–48 px.
 const smallMark = masters["mark-small"] ?? mark;
-const { onLight } = palette.mark;
-const { light: lightBackground } = palette.background;
-await write("favicon/favicon.svg", adaptive(smallMark));
-await write("favicon/favicon.ico", await ico(smallMark, onLight, [16, 32, 48]));
-// iOS fills transparency with black, so the touch icon gets a solid background.
-await write(
-  "favicon/apple-touch-icon.png",
-  await png(square(mark, { color: onLight, size: 180, scale: 0.7, background: lightBackground })),
-);
-await write("favicon/icon-192.png", await png(square(mark, { color: onLight, size: 192 })));
-await write("favicon/icon-512.png", await png(square(mark, { color: onLight, size: 512 })));
+const { brand, white } = palette.mark;
+const { brand: brandBackground } = palette.background;
+// The brand blue stands out on both light and dark browser tabs.
+await write("favicon/favicon.svg", flat(smallMark, brand));
+await write("favicon/favicon.ico", await ico(smallMark, brand, [16, 32, 48]));
+// App icons get a solid background: iOS fills transparency with black.
+const appIcon = (size, scale = ICON_SCALE) =>
+  png(square(mark, { color: white, size, scale, background: brandBackground }));
+await write("favicon/apple-touch-icon.png", await appIcon(180));
+await write("favicon/icon-192.png", await appIcon(192));
+await write("favicon/icon-512.png", await appIcon(512));
 // Maskable icons are cropped to a circle of 80% diameter: keep the mark well inside it.
-await write(
-  "favicon/icon-maskable-512.png",
-  await png(square(mark, { color: onLight, size: 512, scale: 0.55, background: lightBackground })),
-);
+await write("favicon/icon-maskable-512.png", await appIcon(512, 0.55));
 await write(
   "favicon/site.webmanifest",
   `${JSON.stringify(
@@ -200,8 +217,8 @@ await write(
         { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
         { src: "/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
       ],
-      theme_color: lightBackground,
-      background_color: lightBackground,
+      theme_color: brandBackground,
+      background_color: brandBackground,
       display: "standalone",
     },
     null,
@@ -210,10 +227,7 @@ await write(
 );
 
 console.log("social");
-await write(
-  "social/avatar.png",
-  await png(square(mark, { color: onLight, size: 1024, scale: 0.6, background: lightBackground })),
-);
+await write("social/avatar.png", await appIcon(1024));
 
 console.log("colors");
 const tokens = Object.entries(palette).flatMap(([group, colors]) =>
